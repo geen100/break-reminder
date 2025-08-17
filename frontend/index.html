@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>休憩リマインダー</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="connection-status" id="connectionStatus">接続中...</div>
+
+    <div class="container">
+        <div class="header">
+            <h1>🌿 休憩リマインダー</h1>
+            <div class="status-indicator">
+                <div class="status-dot active" id="statusDot"></div>
+                <span id="statusText">アクティブ</span>
+            </div>
+        </div>
+
+        <div class="main-grid">
+            <!-- 現在の状態 -->
+            <div class="card">
+                <h2>📊 現在の状態</h2>
+                
+                <div class="timer-display">
+                    <div class="timer-circle">
+                        <div class="timer-inner">
+                            <div class="timer-time" id="workTime">00:00</div>
+                            <div class="timer-label">作業時間</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value" id="todayReminders">0</div>
+                        <div class="stat-label">今日のリマインダー</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="totalReminders">0</div>
+                        <div class="stat-label">累計リマインダー</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="nextReminder">--:--</div>
+                        <div class="stat-label">次のリマインダー</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="workingHours">--</div>
+                        <div class="stat-label">ステータス</div>
+                    </div>
+                </div>
+
+                <div class="session-info">
+                    <h3>今日のセッション</h3>
+                    <div>開始時間: <span id="sessionStart">--:--</span></div>
+                    <div>経過時間: <span id="sessionDuration">--</span></div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="sessionProgress" style="width: 0%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 設定 -->
+            <div class="card">
+                <h2>⚙️ 設定</h2>
+                
+                <div class="form-group">
+                    <label for="interval">リマインダー間隔（分）</label>
+                    <input type="number" id="interval" value="60" min="5" max="180">
+                </div>
+
+                <div class="form-group">
+                    <label for="workStart">勤務開始時間</label>
+                    <input type="time" id="workStart" value="09:00">
+                </div>
+
+                <div class="form-group">
+                    <label for="workEnd">勤務終了時間</label>
+                    <input type="time" id="workEnd" value="18:00">
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="weekendRemind">
+                    <label for="weekendRemind">週末も通知する</label>
+                </div>
+
+                <div class="form-group">
+                    <label for="maxDaily">1日の最大リマインダー数</label>
+                    <input type="number" id="maxDaily" value="8" min="1" max="20">
+                </div>
+
+                <div class="form-group">
+                    <label for="customMessage">カスタムメッセージ</label>
+                    <input type="text" id="customMessage" placeholder="オリジナルのメッセージを入力...">
+                </div>
+
+                <button class="btn" onclick="saveSettings()">設定を保存</button>
+                <button class="btn btn-secondary" onclick="testNotification()">通知テスト</button>
+            </div>
+        </div>
+
+        <!-- コントロール -->
+        <div class="controls">
+            <button class="btn" id="toggleBtn" onclick="toggleTimer()">⏸️ 一時停止</button>
+            <button class="btn btn-secondary" onclick="resetSession()">🔄 セッションリセット</button>
+            <button class="btn btn-secondary" onclick="resetStats()">📊 統計リセット</button>
+            <button class="btn btn-danger" onclick="manualBreak()">☕ 今すぐ休憩</button>
+        </div>
+    </div>
+
+    <!-- 通知 -->
+    <div class="notification" id="notification">
+        <div id="notificationContent"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
